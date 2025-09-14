@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fibonacci y Primos</title>
+</head>
+<body>
+    <h1>Serie Fibonacci y Conteo de Primos</h1>
+
+    <label for="cantidad">Ingrese la cantidad de números (N): </label>
+    <input type="number" id="cantidad" min="1">
+    <button onclick="generarFibonacci()">Generar</button>
+
+    <h3>Resultado:</h3>
+    <p id="serie"></p>
+    <p id="primos"></p>
+
+    <script>
+        // Función para verificar si un número es primo
+        function esPrimo(num) {
+            if (num < 2) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        // Función principal
+        function generarFibonacci() {
+            const n = parseInt(document.getElementById("cantidad").value);
+            const fibonacci = [];
+            let a = 1, b = 1;
+
+            for (let i = 0; i < n; i++) {
+                fibonacci.push(a);
+                let temp = a + b;
+                a = b;
+                b = temp;
+            }
+
+            // Contar cuántos son primos
+            let primos = 0;
+            for (let i = 0; i < fibonacci.length; i++) {
+                if (esPrimo(fibonacci[i])) {
+                    primos++;
+                }
+            }
+
+            // Mostrar resultados
+            document.getElementById("serie").innerText = 
+                `Serie Fibonacci (${n} números): ${fibonacci.join(", ")}`;
+            document.getElementById("primos").innerText = 
+                `Cantidad de números primos en la serie: ${primos}`;
+        }
+    </script>
+</body>
+</html>

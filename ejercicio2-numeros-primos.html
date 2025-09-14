@@ -1,0 +1,64 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comprobar número primo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f8f8f8;
+    }
+    input, button {
+      padding: 8px;
+      font-size: 16px;
+      margin: 5px 0;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Verificar si un número es primo</h1>
+
+  <label>Ingresa un número:
+    <input type="number" id="numero" placeholder="Ej: 17">
+  </label>
+  <br>
+  <button onclick="verificarPrimo()">Comprobar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function verificarPrimo() {
+      const n = parseInt(document.getElementById('numero').value, 10);
+      let esPrimo = true;
+
+      if (isNaN(n) || n <= 1) {
+        esPrimo = false;
+      } else {
+        // Ciclo for para buscar divisores
+        for (let i = 2; i < n; i++) {
+          if (n % i === 0) {
+            esPrimo = false;
+            break; // si encuentra un divisor, se detiene
+          }
+        }
+      }
+
+      const resultado = document.getElementById('resultado');
+      if (esPrimo) {
+        resultado.textContent = n + " es un número primo.";
+      } else {
+        resultado.textContent = n + " NO es un número primo.";
+      }
+    }
+  </script>
+</body>
+</html>
+
+</script>

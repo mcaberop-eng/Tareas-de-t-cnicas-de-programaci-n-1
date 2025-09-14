@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Producto y Potencia con sumas y multiplicaciones sucesivas</title>
+</head>
+<body>
+    <h1>Producto y Potencia usando sumas y multiplicaciones sucesivas</h1>
+
+    <label for="valorA">Ingrese A:</label>
+    <input type="number" id="valorA" /><br /><br />
+
+    <label for="valorB">Ingrese B:</label>
+    <input type="number" id="valorB" /><br /><br />
+
+    <button onclick="calcular()">Calcular</button>
+
+    <h3>Resultados:</h3>
+    <p id="producto"></p>
+    <p id="sumaSucesiva"></p>
+    <p id="potencia"></p>
+
+    <script>
+        function calcular() {
+            let A = parseInt(document.getElementById("valorA").value);
+            let B = parseInt(document.getElementById("valorB").value);
+
+            // Producto usando sumas sucesivas
+            let producto = 0;
+            let sumaStr = "";
+            let veces = Math.abs(B);
+            for (let i = 0; i < veces; i++) {
+                producto += A;
+                sumaStr += (i === 0) ? `${A}` : ` + ${A}`;
+            }
+            if (B < 0) producto = -producto;
+
+            // Mostrar suma sucesiva
+            let sumaCompleta = sumaStr + ` = ${producto}`;
+
+            // Potencia usando multiplicaciones sucesivas
+            let exponente = Math.abs(B);
+            let potencia = 1;
+            for (let i = 0; i < exponente; i++) {
+                potencia *= A;
+            }
+            if (B < 0) {
+                potencia = 1 / potencia;
+            }
+
+            document.getElementById("producto").innerText =
+                `Producto (A * B): ${producto}`;
+
+            document.getElementById("sumaSucesiva").innerText =
+                `Suma sucesiva para el producto: ${sumaCompleta}`;
+
+            document.getElementById("potencia").innerText =
+                `Potencia (A^B): ${potencia}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fibonacci Primos con Suma y Promedio</title>
+</head>
+<body>
+    <h1>Fibonacci: Primos, Suma y Promedio</h1>
+
+    <label for="cantidad">Ingrese la cantidad de números Fibonacci (N): </label>
+    <input type="number" id="cantidad" min="1">
+    <button onclick="calcular()">Calcular</button>
+
+    <h3>Resultados:</h3>
+    <p id="serie"></p>
+    <p id="primos"></p>
+    <p id="suma"></p>
+    <p id="promedio"></p>
+
+    <script>
+        // Función para verificar si un número es primo
+        function esPrimo(n) {
+            if (n < 2) return false;
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+
+        function calcular() {
+            const N = parseInt(document.getElementById("cantidad").value);
+            let a = 1, b = 1;
+            const fibonacci = [];
+
+            // Generar N primeros Fibonacci
+            for (let i = 0; i < N; i++) {
+                fibonacci.push(a);
+                let temp = a + b;
+                a = b;
+                b = temp;
+            }
+
+            // Filtrar números primos
+            const primos = [];
+            let suma = 0;
+
+            for (let i = 0; i < fibonacci.length; i++) {
+                if (esPrimo(fibonacci[i])) {
+                    primos.push(fibonacci[i]);
+                    suma += fibonacci[i];
+                }
+            }
+
+            // Calcular promedio
+            const promedio = primos.length > 0 ? (suma / primos.length).toFixed(2) : 0;
+
+            // Mostrar resultados
+            document.getElementById("serie").innerText =
+                `Serie Fibonacci (${N} primeros): ${fibonacci.join(", ")}`;
+            document.getElementById("primos").innerText =
+                `Números primos encontrados: ${primos.join(", ")}`;
+            document.getElementById("suma").innerText =
+                `Suma de los primos: ${suma}`;
+            document.getElementById("promedio").innerText =
+                `Promedio de los primos: ${promedio}`;
+        }
+    </script>
+</body>
+</html>

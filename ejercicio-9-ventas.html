@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cálculo de Sueldo con Comisiones</title>
+</head>
+<body>
+    <h1>Cálculo de Sueldo del Vendedor</h1>
+
+    <label for="nombre">Nombre del vendedor:</label>
+    <input type="text" id="nombre" /><br /><br />
+
+    <label for="sueldo">Sueldo básico:</label>
+    <input type="number" id="sueldo" step="0.01" /><br /><br />
+
+    <div id="ventas-container">
+        <label>Ventas realizadas:</label><br />
+        <input type="number" class="venta" placeholder="Venta 1" step="0.01" /><br />
+        <input type="number" class="venta" placeholder="Venta 2" step="0.01" /><br />
+        <input type="number" class="venta" placeholder="Venta 3" step="0.01" /><br />
+    </div>
+
+    <button onclick="calcularSueldo()">Calcular sueldo total</button>
+
+    <h3>Resultados:</h3>
+    <p id="resultadoComision"></p>
+    <p id="resultadoSueldo"></p>
+
+    <script>
+        function calcularSueldo() {
+            const nombre = document.getElementById("nombre").value;
+            const sueldoBasico = parseFloat(document.getElementById("sueldo").value);
+            const ventasInputs = document.querySelectorAll(".venta");
+
+            let sumaVentas = 0;
+            for (let i = 0; i < ventasInputs.length; i++) {
+                const venta = parseFloat(ventasInputs[i].value);
+                if (!isNaN(venta)) {
+                    sumaVentas += venta;
+                }
+            }
+
+            const comision = sumaVentas * 0.10;
+            const sueldoTotal = sueldoBasico + comision;
+
+            document.getElementById("resultadoComision").innerText =
+                `Total comisiones para ${nombre}: $${comision.toFixed(2)}`;
+            document.getElementById("resultadoSueldo").innerText =
+                `Sueldo total a recibir: $${sueldoTotal.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

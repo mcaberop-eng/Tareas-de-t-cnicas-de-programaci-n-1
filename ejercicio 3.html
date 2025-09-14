@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sucesión de Fibonacci</title>
+</head>
+<body>
+    <h1>Sucesión de Fibonacci</h1>
+
+    <label for="cantidad">Ingrese la cantidad de números:</label>
+    <input type="number" id="cantidad" min="1" />
+    <button onclick="generarFibonacci()">Generar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function generarFibonacci() {
+            const n = parseInt(document.getElementById("cantidad").value);
+            let a = 1, b = 1;
+            let resultado = '';
+
+            for (let i = 1; i <= n; i++) {
+                resultado += a + ' ';
+                let aux = a + b;
+                a = b;
+                b = aux;
+            }
+
+            document.getElementById("resultado").innerText = "Fibonacci: " + resultado.trim();
+        }
+    </script>
+</body>
+</html>

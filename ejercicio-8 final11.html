@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Primos en Rango</title>
+</head>
+<body>
+  <h1>Generador de N números primos</h1>
+
+  <label for="cantidad">Ingrese la cantidad de primos (N): </label>
+  <input type="number" id="cantidad" min="1">
+  <button onclick="mostrarPrimos()">Generar</button>
+
+  <h3>Primos generados:</h3>
+  <p id="primos"></p>
+
+  <h3>Resultados:</h3>
+  <p id="resultado1"></p>
+  <p id="resultado2"></p>
+
+  <script>
+      function esPrimo(num) {
+      if (num < 2) return false;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+
+    function mostrarPrimos() {
+      const N = parseInt(document.getElementById("cantidad").value);
+      const primos = [];
+      let numero = 2;
+
+      // Generar N primeros primos usando un ciclo for
+      while (primos.length < N) {
+        if (esPrimo(numero)) {
+          primos.push(numero);
+        }
+        numero++;
+      }
+
+      // Mostrar los primos generados
+      document.getElementById("primos").innerText = primos.join(", ");
+
+      // Contar cuántos están entre [1 - 10] y [15 - 25]
+      let contador1 = 0;
+      let contador2 = 0;
+
+      for (let i = 0; i < primos.length; i++) {
+        if (primos[i] >= 1 && primos[i] <= 10) {
+          contador1++;
+        }
+        if (primos[i] >= 15 && primos[i] <= 25) {
+          contador2++;
+        }
+      }
+
+      document.getElementById("resultado1").innerText = `Cantidad de primos entre [1 - 10]: ${contador1}`;
+      document.getElementById("resultado2").innerText = `Cantidad de primos entre [15 - 25]: ${contador2}`;
+    }
+  </script>
+  
+  

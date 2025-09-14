@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Números Perfectos</title>
+</head>
+<body>
+    <h1>Verificar número perfecto y mostrar primeros 4 números perfectos</h1>
+
+    <label for="numero">Ingrese un número para verificar si es perfecto:</label>
+    <input type="number" id="numero" min="1" />
+    <button onclick="verificarPerfecto()">Verificar</button>
+
+    <p id="resultado"></p>
+
+    <h2>Primeros 4 números perfectos (fórmula de Euler)</h2>
+    <ul id="listaPerfectos"></ul>
+
+    <script>
+        // Función para verificar si un número es perfecto
+        function esPerfecto(num) {
+            let suma = 0;
+            for (let i = 1; i <= Math.floor(num / 2); i++) {
+                if (num % i === 0) {
+                    suma += i;
+                }
+            }
+            return suma === num;
+        }
+
+        // Función para verificar si un número es primo
+        function esPrimo(num) {
+            if (num < 2) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        // Función para calcular número perfecto según fórmula de Euler
+        function numeroPerfectoEuler(n) {
+            return Math.pow(2, n - 1) * (Math.pow(2, n) - 1);
+        }
+
+        // Función para verificar y mostrar resultado del número ingresado
+        function verificarPerfecto() {
+            const numero = parseInt(document.getElementById("numero").value);
+            const resultado = document.getElementById("resultado");
+
+            if (isNaN(numero) || numero < 1) {
+                resultado.textContent = "Ingrese un número válido mayor que 0.";
+                return;
+            }
+
+            if (esPerfecto(numero)) {
+                resultado.textContent = numero + " es un número PERFECTO.";
+            } else {
+                resultado.textContent = numero + " NO es un número perfecto.";
+            }
+        }
+
+        // Mostrar los primeros 4 números perfectos
+        const lista = document.getElementById("listaPerfectos");
+        let contador = 0;
+        let n = 2;
+
+        while (contador < 4) {
+            if (esPrimo(n)) {
+                let perfecto = numeroPerfectoEuler(n);
+                let li = document.createElement("li");
+                li.textContent = `n = ${n}: ${perfecto}`;
+                lista.appendChild(li);
+                contador++;
+            }
+            n++;
+        }
+    </script>
+</body>
+</html>

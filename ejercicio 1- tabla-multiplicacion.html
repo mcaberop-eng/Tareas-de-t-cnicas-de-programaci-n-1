@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Tabla de multiplicar</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    input, button { padding: 8px; font-size: 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    td, th { border: 1px solid #cccccc; padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Tabla de multiplicar</h1>
+  <p>Ingresa cualquier número y elige hasta qué multiplicador (por defecto 10).</p>
+
+  <label>Número: <input id="numero" type="number" value="7" /></label>
+  <label style="margin-left:10px;">Hasta: <input id="hasta" type="number" value="10" min="1" /></label>
+  <button id="btn">Mostrar tabla</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById('btn').addEventListener('click', function() {
+      const n = Number(document.getElementById('numero').value);
+      let hasta = Number(document.getElementById('hasta').value);
+      if (!Number.isFinite(n)) {
+        alert('Ingresa un número válido');
+        return;
+      }
+      if (!Number.isInteger(hasta) || hasta < 1) hasta = 10;
+      const cont = document.getElementById('resultado');
+
+      // Construir tabla HTML
+      let html = '<h2>Tabla del ' + n + ' (1 a ' + hasta + ')</h2>';
+      html += '<table><thead><tr><th>Multiplicador</th><th>Operación</th><th>Resultado</th></tr></thead><tbody>';
+      for (let i = 1; i <= hasta; i++) {
+        const res = n * i;
+        html += '<tr><td>' + i + '</td><td>' + n + ' × ' + i + '</td><td>' + res + '</td></tr>';
+      }
+      html += '</tbody></table>';
+      cont.innerHTML = html;
+    });
+  </script>
+</body>
+</html>
+    
